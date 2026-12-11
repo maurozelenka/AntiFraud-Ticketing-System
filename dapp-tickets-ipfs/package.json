@@ -5,11 +5,14 @@
   "dependencies": {
     "buffer": "^6.0.3",
     "ethers": "5.7.0",
+    "framer-motion": "^11.18.2",
     "kubo-rpc-client": "^3.0.1",
+    "lucide-react": "^1.86.0",
     "qrcode.react": "^4.2.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-scripts": "5.0.1"
+    "react-scripts": "5.0.1",
+    "sonner": "^2.0.8"
   },
   "scripts": {
     "start": "react-scripts start",

@@ -1,48 +1,68 @@
-# Sistema de Venta de Entradas Antifraude (Blockchain)
+# FairPass: Sistema Antifraude de Entradas sobre Ethereum
 
-Este proyecto implementa un sistema de venta y reventa de entradas en la blockchain de Ethereum para evitar la especulación y las estafas.
-
-## ¿Qué problema soluciona?
-
-En la reventa tradicional de entradas existen dos problemas habituales:
-1. **Precios abusivos:** Personas o bots compran entradas para revenderlas mucho más caras.
-2. **Entradas falsas o duplicadas:** Es fácil revender la misma entrada varias veces.
-
-Este sistema controla mediante código que **nadie pueda revender una entrada por encima de un precio límite fijado**, y garantiza que cada entrada sea única y cambie de dueño de forma segura.
+**FairPass** es una aplicación descentralizada (DApp) de venta, reventa regulada y control de acceso de entradas construida sobre **Ethereum**, **IPFS** y validación local **Fog**.
 
 ---
 
-## Archivos del repositorio
+## Vista previa de la aplicación (Landing Page, MetaMask, Reventa y QR dinámico)
 
-* **`TicketSystemBasic.sol`**: Versión inicial del contrato. Permite crear eventos, comprar entradas y transferirlas sin restricciones de precio.
-* **`TicketSystemAntiFraud.sol`**: Versión mejorada. Añade las siguientes reglas:
-  * **Límite de precio en reventa:** El vendedor no puede poner un precio superior al porcentaje máximo permitido sobre el precio original (por ejemplo, un 110% o 120%).
-  * **Comisión para el organizador:** Un pequeño porcentaje de cada reventa va al organizador del evento.
-  * **Control de estado:** Cada entrada pasa por estados claros (`Válida`, `Usada`, `Cancelada`) para que no se pueda usar ni revender dos veces.
-* **`Memoria_Reventa_AntiFraude.pdf`**: Documento completo con la explicación detallada del diseño, las pruebas realizadas y el análisis de seguridad.
+![Vista previa de FairPass](docs/media/fairpass_web_preview.gif)
+
+[Ver vídeo completo en HD con música (32 s, sin locución)](docs/media/fairpass_web_demo.mp4)
 
 ---
 
-## Cómo probar los contratos
+## Características principales
 
-1. Abre [Remix Ethereum IDE](https://remix.ethereum.org/).
-2. Copia el contenido de `TicketSystemAntiFraud.sol` en un archivo nuevo.
-3. Compila el contrato (versión de Solidity `^0.8.0`).
-4. Ve a la pestaña **Deploy & Run Transactions** y despliega el contrato en la red de pruebas de Remix o en Sepolia.
+- **Unicidad real por asiento (`1:1`)**: cada entrada está ligada a un asiento único y se empaqueta en exactamente **64 bytes** (`2` slots EVM) para minimizar costes de gas.
+- **Bloqueo de reventa externa y tope `+10 %`**: las transferencias directas fuera del contrato (`_update`) están deshabilitadas. La reventa oficial limita el sobreprecio máximo al `+10 %`, reparte automáticamente `95 %` al vendedor y `5 %` al organizador mediante *pull-payment* y anula el QR del titular anterior (`validationNonce`).
+- **Custodia por evento y reembolso `100 %`**: la recaudación en `FP-EUR` queda retenida en el contrato hasta el inicio del evento. Ante cancelación, cada asistente reclama automáticamente el `100 %` del precio oficial.
+- **Acceso dual sin fricción**: soporte nativo para **MetaMask** y acceso por correo electrónico mediante reenviador sin gas (**ERC-2771**).
+- **Control en puerta en `5,3 ms` (Nodo Fog)**: código QR dinámico con caducidad de `60 s`, verificación local instantánea anti-doble escaneo y liquidación por lotes hacia Ethereum.
+- **Privacidad por diseño (`0 % PII`)**: ningún dato personal se escribe en la red pública. Los metadatos del evento se almacenan en **IPFS**.
 
+---
 
-## Almacenamiento Descentralizado con IPFS
+## Estructura del repositorio
 
-El repositorio incluye además la integración con **IPFS (Kubo)** y aplicaciones web en React conectadas a **Ethereum Sepolia**:
+```text
+AntiFraud-Ticketing-System/
+├── contracts-v3/          # Contratos inteligentes (Solidity 0.8.28 + OpenZeppelin 5 + Hardhat)
+│   ├── contracts/         # FairPassTicketsV3.sol, MockEUR.sol, FairPassForwarder.sol
+│   ├── test/              # Batería completa de 10 pruebas de integración
+│   └── scripts/           # Despliegue y población de eventos de prueba
+├── dapp-tickets-ipfs/     # Aplicación web (React + Ethers.js v6)
+│   ├── public/            # Activos estáticos
+│   └── src/               # Catálogo, mapa de butacas, MetaMask, reventa, escáner Fog y panel organizador
+└── docs/media/            # Vista previa animada y clip demo de la web
+```
 
-- `IpfsStorage.sol` (`0x439F6bA2F466031af9D76BE91a86ad7810809A4F` en Sepolia) y `dapp-ipfs/`: aplicación React para subir archivos a IPFS y registrar su CID en Ethereum.
-- `TicketSystemIPFS.sol` (`0xE9e00E4ccB2af27Ac2347A26Cf3fA7CfbFEEBbd5` en Sepolia) y `dapp-tickets-ipfs/`: aplicación web (FairPass) con compra oficial (`0.0001 ETH`), reventa limitada al `+10 %` (`0.00011 ETH`), resguardos JSON en IPFS y validación QR en puerta.
+---
 
-### Ejecución en local
+## Puesta en marcha rápida
+
+### 1. Contratos inteligentes y pruebas (Hardhat)
 
 ```bash
-ipfs daemon
+cd contracts-v3
+npm install
+npx hardhat test
+```
+
+Para levantar la red local de Ethereum y desplegar los contratos:
+
+```bash
+npx hardhat node
+# En otra terminal:
+npx hardhat run scripts/deploy.js --network localhost
+```
+
+### 2. Aplicación web (React)
+
+```bash
 cd dapp-tickets-ipfs
 npm install
 npm start
 ```
+
+La aplicación quedará disponible en `http://localhost:3000`.

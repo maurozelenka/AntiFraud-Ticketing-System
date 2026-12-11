@@ -1,8 +1,28 @@
+# Dependencies & build outputs
 node_modules/
 build/
+dist/
+cache/
+artifacts/
+typechain-types/
 .env
-*.aux
 *.log
-*.out
-*.toc
+
+# Videos, audio, archives & presentation studio folders (not tracked in Git)
+*.mp4
+!docs/media/*.mp4
+*.webm
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.zip
 *.pdf
+demo-video/
+fairpass-promo-studio/
+fairpass-remotion-explainer/
+fairpass-parallax/
+presentacion/
+presentacion-editorial/
+memoria-typst/
+MEMORIA_TECNICA_FAIRPASS_V3.md

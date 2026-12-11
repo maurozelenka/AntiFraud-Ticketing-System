@@ -1,0 +1,379 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  { "inputs": [], "name": "CannotBuyOwnTicket", "type": "error" },
+  { "inputs": [], "name": "EmptyString", "type": "error" },
+  { "inputs": [{ "internalType": "uint256", "name": "eventId", "type": "uint256" }], "name": "EventDoesNotExist", "type": "error" },
+  { "inputs": [{ "internalType": "uint256", "name": "eventId", "type": "uint256" }], "name": "EventIsCancelled", "type": "error" },
+  { "inputs": [{ "internalType": "uint256", "name": "eventId", "type": "uint256" }], "name": "EventNotCancelled", "type": "error" },
+  { "inputs": [], "name": "FundsAlreadyWithdrawn", "type": "error" },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "expected", "type": "uint256" },
+      { "internalType": "uint256", "name": "provided", "type": "uint256" }
+    ],
+    "name": "IncorrectPayment",
+    "type": "error"
+  },
+  { "inputs": [], "name": "InvalidAddress", "type": "error" },
+  { "inputs": [], "name": "InvalidConfig", "type": "error" },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "expected", "type": "uint256" },
+      { "internalType": "uint256", "name": "provided", "type": "uint256" }
+    ],
+    "name": "InvalidNonce",
+    "type": "error"
+  },
+  { "inputs": [], "name": "InvalidSignature", "type": "error" },
+  { "inputs": [], "name": "NoFundsToWithdraw", "type": "error" },
+  { "inputs": [], "name": "OnlyAuthorizedValidator", "type": "error" },
+  { "inputs": [], "name": "OnlyEventOrganizer", "type": "error" },
+  { "inputs": [], "name": "OnlyPlatformAdmin", "type": "error" },
+  { "inputs": [], "name": "OnlyRegisteredOrganizer", "type": "error" },
+  { "inputs": [], "name": "OnlyTicketOwner", "type": "error" },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "proposedPrice", "type": "uint256" },
+      { "internalType": "uint256", "name": "maxAllowed", "type": "uint256" }
+    ],
+    "name": "PriceExceedsMaxLimit",
+    "type": "error"
+  },
+  { "inputs": [], "name": "ReentrancyGuardTriggered", "type": "error" },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "deadline", "type": "uint256" },
+      { "internalType": "uint256", "name": "currentTime", "type": "uint256" }
+    ],
+    "name": "SignatureExpired",
+    "type": "error"
+  },
+  { "inputs": [{ "internalType": "uint256", "name": "ticketId", "type": "uint256" }], "name": "TicketAlreadyRefunded", "type": "error" },
+  { "inputs": [{ "internalType": "uint256", "name": "ticketId", "type": "uint256" }], "name": "TicketAlreadyUsed", "type": "error" },
+  { "inputs": [{ "internalType": "uint256", "name": "ticketId", "type": "uint256" }], "name": "TicketDoesNotExist", "type": "error" },
+  { "inputs": [{ "internalType": "uint256", "name": "ticketId", "type": "uint256" }], "name": "TicketNotForSale", "type": "error" },
+  { "inputs": [{ "internalType": "uint256", "name": "tierId", "type": "uint256" }], "name": "TierDoesNotExist", "type": "error" },
+  { "inputs": [{ "internalType": "uint256", "name": "tierId", "type": "uint256" }], "name": "TierSoldOut", "type": "error" },
+  { "inputs": [], "name": "TransferFailed", "type": "error" },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "_eventId", "type": "uint256" },
+      { "internalType": "string", "name": "_name", "type": "string" },
+      { "internalType": "uint256", "name": "_price", "type": "uint256" },
+      { "internalType": "uint256", "name": "_supply", "type": "uint256" }
+    ],
+    "name": "addTicketTier",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "_ticketId", "type": "uint256" },
+      { "internalType": "string", "name": "_newCidIPFS", "type": "string" }
+    ],
+    "name": "buyResaleTicket",
+    "outputs": [],
+    "stateMutability": "payable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "_eventId", "type": "uint256" },
+      { "internalType": "uint256", "name": "_tierId", "type": "uint256" },
+      { "internalType": "string", "name": "_cidIPFS", "type": "string" }
+    ],
+    "name": "buyTicket",
+    "outputs": [{ "internalType": "uint256", "name": "newTicketId", "type": "uint256" }],
+    "stateMutability": "payable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "address", "name": "", "type": "address" }],
+    "name": "buyers",
+    "outputs": [
+      { "internalType": "string", "name": "displayName", "type": "string" },
+      { "internalType": "bool", "name": "registered", "type": "bool" },
+      { "internalType": "uint256", "name": "registeredAt", "type": "uint256" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "_eventId", "type": "uint256" }],
+    "name": "cancelEvent",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "_ticketId", "type": "uint256" }],
+    "name": "cancelResale",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "_ticketId", "type": "uint256" }],
+    "name": "claimRefund",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "address", "name": "", "type": "address" },
+      { "internalType": "address", "name": "", "type": "address" }
+    ],
+    "name": "companyValidators",
+    "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "components": [
+          { "internalType": "string", "name": "name", "type": "string" },
+          { "internalType": "string", "name": "venue", "type": "string" },
+          { "internalType": "string", "name": "date", "type": "string" },
+          { "internalType": "string", "name": "posterCID", "type": "string" },
+          { "internalType": "string", "name": "termsCID", "type": "string" },
+          { "internalType": "uint256", "name": "maxMarkupPercentage", "type": "uint256" },
+          { "internalType": "uint256", "name": "organizerRoyaltyBps", "type": "uint256" }
+        ],
+        "internalType": "struct TicketSystemMultiEventIPFS.CreateEventParams",
+        "name": "_params",
+        "type": "tuple"
+      },
+      { "internalType": "string[]", "name": "_tierNames", "type": "string[]" },
+      { "internalType": "uint256[]", "name": "_tierPrices", "type": "uint256[]" },
+      { "internalType": "uint256[]", "name": "_tierSupplies", "type": "uint256[]" }
+    ],
+    "name": "createEvent",
+    "outputs": [{ "internalType": "uint256", "name": "newEventId", "type": "uint256" }],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "eventCount",
+    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getAllEvents",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "uint256", "name": "id", "type": "uint256" },
+          { "internalType": "address", "name": "organizer", "type": "address" },
+          { "internalType": "string", "name": "companyName", "type": "string" },
+          { "internalType": "string", "name": "name", "type": "string" },
+          { "internalType": "string", "name": "venue", "type": "string" },
+          { "internalType": "string", "name": "date", "type": "string" },
+          { "internalType": "string", "name": "posterCID", "type": "string" },
+          { "internalType": "string", "name": "termsCID", "type": "string" },
+          { "internalType": "uint256", "name": "maxMarkupPercentage", "type": "uint256" },
+          { "internalType": "uint256", "name": "organizerRoyaltyBps", "type": "uint256" },
+          { "internalType": "bool", "name": "cancelled", "type": "bool" },
+          { "internalType": "uint256", "name": "tierCount", "type": "uint256" },
+          { "internalType": "uint256", "name": "totalSold", "type": "uint256" },
+          { "internalType": "uint256", "name": "escrowedRevenue", "type": "uint256" },
+          { "internalType": "uint256", "name": "totalRoyaltiesPaid", "type": "uint256" },
+          { "internalType": "bool", "name": "fundsWithdrawn", "type": "bool" }
+        ],
+        "internalType": "struct TicketSystemMultiEventIPFS.EventInfo[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getAllTickets",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "uint256", "name": "id", "type": "uint256" },
+          { "internalType": "uint256", "name": "eventId", "type": "uint256" },
+          { "internalType": "uint256", "name": "tierId", "type": "uint256" },
+          { "internalType": "address", "name": "owner", "type": "address" },
+          { "internalType": "uint256", "name": "originalPrice", "type": "uint256" },
+          { "internalType": "bool", "name": "isUsed", "type": "bool" },
+          { "internalType": "bool", "name": "isForSale", "type": "bool" },
+          { "internalType": "bool", "name": "refunded", "type": "bool" },
+          { "internalType": "uint256", "name": "resalePrice", "type": "uint256" },
+          { "internalType": "uint256", "name": "validationNonce", "type": "uint256" },
+          { "internalType": "string", "name": "cidIPFS", "type": "string" }
+        ],
+        "internalType": "struct TicketSystemMultiEventIPFS.Ticket[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "address", "name": "_organizer", "type": "address" }],
+    "name": "getCompanyValidators",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "address", "name": "validator", "type": "address" },
+          { "internalType": "address", "name": "assignedCompany", "type": "address" },
+          { "internalType": "string", "name": "label", "type": "string" },
+          { "internalType": "bool", "name": "active", "type": "bool" }
+        ],
+        "internalType": "struct TicketSystemMultiEventIPFS.ValidatorProfile[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "_eventId", "type": "uint256" }],
+    "name": "getEventTiers",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "uint256", "name": "id", "type": "uint256" },
+          { "internalType": "uint256", "name": "eventId", "type": "uint256" },
+          { "internalType": "string", "name": "name", "type": "string" },
+          { "internalType": "uint256", "name": "price", "type": "uint256" },
+          { "internalType": "uint256", "name": "maxResalePrice", "type": "uint256" },
+          { "internalType": "uint256", "name": "totalSupply", "type": "uint256" },
+          { "internalType": "uint256", "name": "sold", "type": "uint256" }
+        ],
+        "internalType": "struct TicketSystemMultiEventIPFS.TicketTier[]",
+        "name": "",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "_ticketId", "type": "uint256" },
+      { "internalType": "uint256", "name": "_price", "type": "uint256" }
+    ],
+    "name": "listTicketForResale",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "address", "name": "", "type": "address" }],
+    "name": "organizers",
+    "outputs": [
+      { "internalType": "address", "name": "wallet", "type": "address" },
+      { "internalType": "string", "name": "name", "type": "string" },
+      { "internalType": "string", "name": "metadataCID", "type": "string" },
+      { "internalType": "bool", "name": "active", "type": "bool" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "platformAdmin",
+    "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "string", "name": "_displayName", "type": "string" }],
+    "name": "registerBuyer",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "string", "name": "_name", "type": "string" },
+      { "internalType": "string", "name": "_metadataCID", "type": "string" }
+    ],
+    "name": "registerOrganizer",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "address", "name": "_organizer", "type": "address" },
+      { "internalType": "bool", "name": "_active", "type": "bool" }
+    ],
+    "name": "setOrganizerActive",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "address", "name": "_validator", "type": "address" },
+      { "internalType": "string", "name": "_label", "type": "string" },
+      { "internalType": "bool", "name": "_authorized", "type": "bool" }
+    ],
+    "name": "setValidator",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "ticketCount",
+    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "tierCount",
+    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "uint256", "name": "_ticketId", "type": "uint256" },
+      { "internalType": "uint256", "name": "_nonce", "type": "uint256" },
+      { "internalType": "uint256", "name": "_deadline", "type": "uint256" },
+      { "internalType": "bytes", "name": "_signature", "type": "bytes" }
+    ],
+    "name": "validateAccessWithSignature",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "address", "name": "", "type": "address" }],
+    "name": "validatorProfiles",
+    "outputs": [
+      { "internalType": "address", "name": "validator", "type": "address" },
+      { "internalType": "address", "name": "assignedCompany", "type": "address" },
+      { "internalType": "string", "name": "label", "type": "string" },
+      { "internalType": "bool", "name": "active", "type": "bool" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "uint256", "name": "_eventId", "type": "uint256" }],
+    "name": "withdrawEventFunds",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  }
+]
